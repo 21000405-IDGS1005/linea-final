@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://pantallas/menu_principal/menu_principal.gd" id="1"]
+[ext_resource type="PackedScene" path="res://comun/vitrina/vitrina.tscn" id="2"]
+[ext_resource type="LabelSettings" path="res://comun/ui/titulo.tres" id="3"]
+
+[sub_resource type="Gradient" id="degradado"]
+colors = PackedColorArray(0.02, 0.025, 0.06, 0.88, 0.02, 0.025, 0.06, 0)
+
+[sub_resource type="GradientTexture2D" id="sombra"]
+gradient = SubResource("degradado")
+
+[node name="MenuPrincipal" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Vitrina" parent="." instance=ExtResource("2")]
+
+[node name="Interfaz" type="CanvasLayer" parent="."]
+
+[node name="Sombra" type="TextureRect" parent="Interfaz"]
+anchor_right = 0.6
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("sombra")
+expand_mode = 1
+
+[node name="Margen" type="MarginContainer" parent="Interfaz"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 140
+theme_override_constants/margin_top = 130
+theme_override_constants/margin_right = 140
+theme_override_constants/margin_bottom = 100
+
+[node name="Columna" type="VBoxContainer" parent="Interfaz/Margen"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Titulo" type="Label" parent="Interfaz/Margen/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TÍTULO"
+label_settings = ExtResource("3")
+
+[node name="Lema" type="Label" parent="Interfaz/Margen/Columna"]
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "Gana la carrera. Recupera tu libertad."
+
+[node name="Espacio" type="Control" parent="Interfaz/Margen/Columna"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Botones" type="VBoxContainer" parent="Interfaz/Margen/Columna"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 8
+
+[node name="Historia" type="Button" parent="Interfaz/Margen/Columna/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BotonMenu"
+text = "HISTORIA"
+alignment = 0
+
+[node name="CarreraLibre" type="Button" parent="Interfaz/Margen/Columna/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BotonMenu"
+text = "CARRERA LIBRE"
+alignment = 0
+
+[node name="Personalizar" type="Button" parent="Interfaz/Margen/Columna/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BotonMenu"
+text = "PERSONALIZAR"
+alignment = 0
+
+[node name="Salir" type="Button" parent="Interfaz/Margen/Columna/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BotonMenu"
+text = "SALIR"
+alignment = 0
+
+[node name="Espacio2" type="Control" parent="Interfaz/Margen/Columna"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Ayuda" type="Label" parent="Interfaz/Margen/Columna"]
+layout_mode = 2
+theme_type_variation = &"Ayuda"
+text = "ESPACIO  saltar        ENTER  seleccionar"

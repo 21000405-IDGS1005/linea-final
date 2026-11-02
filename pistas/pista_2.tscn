@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://pistas/pista.gd" id="1"]
+
+[node name="Pista2" type="Node3D"]
+script = ExtResource("1")
+trazado = "recta 40 -3
+curva 120 40 -6
+recta 40 -3
+curva 360 34 -22
+recta 50 -3
+curva -100 36 -5
+recta 40 -3
+curva -360 30 -22
+recta 60 -4
+curva 80 40 -3
+recta 40 -2"
+elementos = "estrellas 25
+bloque 70 2
+estrellas 130
+giratorio 150
+estrellas 220
+movil 270
+bloque 350 -2
+estrellas 395
+torre 165 -34
+movil 450
+estrellas 500
+giratorio 560
+estrellas 620
+bloque 680 2
+torre 532 30
+estrellas 740
+movil 800
+giratorio 850"
+color_neon = Color(1, 0.169, 0.839, 1)
+color_meta = Color(0, 0.941, 1, 1)

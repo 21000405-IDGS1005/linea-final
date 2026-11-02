@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://comun/camara/camara_carrera.gd" id="1"]
+
+[node name="CamaraCarrera" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Brazo" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.955336, 0.29552, 0, -0.29552, 0.955336, 0, 1.3, 0)
+collision_mask = 1
+spring_length = 6.5
+margin = 0.4
+
+[node name="Camara" type="Camera3D" parent="Brazo"]
+current = true
+fov = 70.0
+far = 1200.0

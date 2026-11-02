@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://comun/obstaculos/movil.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="forma"]
+size = Vector3(3, 1, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="material"]
+albedo_color = Color(0.2, 0.05, 0.3, 1)
+metallic = 0.5
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.7, 0.3, 1, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="BoxMesh" id="malla"]
+material = SubResource("material")
+size = Vector3(3, 1, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="material_borde"]
+albedo_color = Color(0.7, 0.3, 1, 1)
+emission_enabled = true
+emission = Color(0.7, 0.3, 1, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="BoxMesh" id="malla_borde"]
+material = SubResource("material_borde")
+size = Vector3(3.1, 0.08, 1)
+
+[node name="Movil" type="Node3D"]
+
+[node name="Cuerpo" type="AnimatableBody3D" parent="." groups=["obstaculo"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="Colision" type="CollisionShape3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("forma")
+
+[node name="Malla" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("malla")
+
+[node name="Borde" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+cast_shadow = 0
+mesh = SubResource("malla_borde")

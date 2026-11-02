@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://comun/escenario/cuadricula_tron.gdshader" id="1"]
+[ext_resource type="Shader" path="res://comun/escenario/montana_neon.gdshader" id="2"]
+[ext_resource type="Script" path="res://comun/escenario/montanas.gd" id="3"]
+
+[sub_resource type="ShaderMaterial" id="material_piso"]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/color_fondo = Color(0.02, 0.025, 0.06, 1)
+shader_parameter/color_linea = Color(0, 0.94, 1, 1)
+shader_parameter/tamano_celda = 10.0
+shader_parameter/grosor_pixeles = 1.6
+shader_parameter/intensidad = 2.2
+
+[sub_resource type="PlaneMesh" id="malla_piso"]
+size = Vector2(2400, 2400)
+
+[sub_resource type="ShaderMaterial" id="material_montana"]
+render_priority = 0
+shader = ExtResource("2")
+shader_parameter/color_base = Color(0.02, 0.022, 0.05, 1)
+shader_parameter/color_borde = Color(0.62, 0.3, 1, 1)
+shader_parameter/intensidad = 4.0
+shader_parameter/potencia = 3.0
+
+[node name="FondoMundo" type="Node3D"]
+
+[node name="Piso" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -28, 0)
+cast_shadow = 0
+mesh = SubResource("malla_piso")
+surface_material_override/0 = SubResource("material_piso")
+
+[node name="Montanas" type="Node3D" parent="."]
+script = ExtResource("3")
+material = SubResource("material_montana")
